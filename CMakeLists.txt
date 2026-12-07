@@ -46,14 +46,30 @@ function(add_mrs_library target source)
     ${source}
   )
 
-  ament_target_dependencies(${target}
-    ${DEPENDENCIES}
+  target_link_libraries(${target}
+    rclcpp::rclcpp
+    rclcpp_components::component
+    cv_bridge::cv_bridge
+    ${geometry_msgs_TARGETS}
+    image_geometry::image_geometry
+    image_transport::image_transport
+    mrs_lib::mrs_lib
+    ${mrs_msgs_TARGETS}
+    ${pcl_conversions_TARGETS}
+    ${pcl_conversions_LIBRARIES}
+    ${pcl_msgs_TARGETS}
+    pcl_ros::pcl_ros_tf
+    ${sensor_msgs_TARGETS}
+    tf2_geometry_msgs::tf2_geometry_msgs
+    tf2_ros::tf2_ros
+    tf2_sensor_msgs::tf2_sensor_msgs
   )
 
   target_include_directories(${target}
     PUBLIC
       $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
       $<INSTALL_INTERFACE:include>
+      ${pcl_conversions_INCLUDE_DIRS}
   )
 endfunction()
 
