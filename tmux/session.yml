@@ -1,5 +1,5 @@
 # do not modify these
-aoot: ./
+root: ./
 name: simulation
 socket_name: mrs
 attach: false
