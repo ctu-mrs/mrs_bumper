@@ -27,15 +27,6 @@ foreach(DEP IN LISTS DEPENDENCIES)
   find_package(${DEP} REQUIRED)
 endforeach()
 
-# Jazzy's pcl_conversions exports no target, only variables (Lyrical: pcl_conversions::pcl_conversions)
-if(NOT TARGET pcl_conversions::pcl_conversions)
-  add_library(pcl_conversions::pcl_conversions INTERFACE IMPORTED)
-  set_target_properties(pcl_conversions::pcl_conversions PROPERTIES
-    INTERFACE_INCLUDE_DIRECTORIES "${pcl_conversions_INCLUDE_DIRS}"
-    INTERFACE_LINK_LIBRARIES "${pcl_conversions_LIBRARIES}"
-  )
-endif()
-
 # set the compile options to show code warnings
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra)
@@ -64,7 +55,8 @@ function(add_mrs_library target source)
     image_transport::image_transport
     mrs_lib::mrs_lib
     ${mrs_msgs_TARGETS}
-    pcl_conversions::pcl_conversions
+    ${pcl_conversions_TARGETS}
+    ${pcl_conversions_LIBRARIES}
     ${pcl_msgs_TARGETS}
     pcl_ros::pcl_ros_tf
     ${sensor_msgs_TARGETS}
@@ -77,6 +69,7 @@ function(add_mrs_library target source)
     PUBLIC
       $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
       $<INSTALL_INTERFACE:include>
+      ${pcl_conversions_INCLUDE_DIRS}
   )
 endfunction()
 
